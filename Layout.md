@@ -1,5 +1,3 @@
-[Back to the README](Home)
-
 - `src/TinyMobi.h` - the whole library
 - `src/TinyMobi/MobiReaderApp.h` - optional reader GUI for TinyMaterialDesign
 - `examples/gui-reader/` - reader GUI as a desktop program

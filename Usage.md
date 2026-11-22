@@ -1,5 +1,3 @@
-[Back to the README](Home)
-
 ## Opening a book
 
 ```cpp

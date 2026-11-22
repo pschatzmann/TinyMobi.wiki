@@ -1,5 +1,3 @@
-[Back to the README](Home)
-
 Requires CMake 3.16+ and a C++11 compiler.
 
 ```sh

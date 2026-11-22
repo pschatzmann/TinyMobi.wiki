@@ -1,5 +1,3 @@
-[Back to the README](Home)
-
 `examples/serial-reader` also builds as a desktop program with the
 [Arduino emulator](https://github.com/pschatzmann/arduino-emulator). The
 emulator is fetched once by CMake. To use a local checkout, pass

@@ -1,5 +1,3 @@
-[Back to the README](Home)
-
 `src/TinyMobi/MobiReaderApp.h` is a page-by-page reader GUI built with
 [TinyMaterialDesign](https://github.com/pschatzmann/TinyMaterialDesign). It has:
 

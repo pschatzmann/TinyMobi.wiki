@@ -1,5 +1,3 @@
-[Back to the README](Home)
-
 - DRM: reported as `Error::Encrypted`.
 - The FDST flow table is not parsed. The KF8 text is assumed to start at
   offset 0, which holds for the books tested.
