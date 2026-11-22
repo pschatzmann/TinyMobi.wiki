@@ -14,10 +14,33 @@
   "Bookmarks", "Settings", "About" (author, publisher, language and the page
   shown) and, if `onClose` is set, "Close"
 
-The header is optional. It needs TinyMaterialDesign, TinyGPU,
-[TinyJPEG](https://github.com/pschatzmann/TinyJPEG) and
-[TinyFonts](https://github.com/pschatzmann/TinyFonts) in addition to TinyMobi.
-`TinyMobi.h` does not depend on them.
+## Dependencies
+
+The GUI is optional: `src/TinyMobi/MobiReaderApp.h` is the only file that needs
+these libraries. `TinyMobi.h` does not depend on them.
+
+Libraries to install (the names are the Arduino library names):
+
+| Library | Used for | Source |
+|---|---|---|
+| TinyMobi | the book parser (this library) | [GitHub](https://github.com/pschatzmann/TinyMobi) |
+| TinyMaterialDesign | the widgets, the screen and the dialogs | [GitHub](https://github.com/pschatzmann/TinyMaterialDesign) |
+| TinyGPU | the display and gesture interfaces (a dependency of TinyMaterialDesign) | [GitHub](https://github.com/pschatzmann/TinyGPU) |
+| TinyJPEG | decoding the JPEG cover | [GitHub](https://github.com/pschatzmann/TinyJPEG) |
+| TinyFonts | drawing the text (see [Fonts](#fonts)) | [GitHub](https://github.com/pschatzmann/TinyFonts) |
+
+For the desktop example and the screenshot tool, which are built with CMake,
+these are also needed:
+
+- [CMake](https://cmake.org) 3.16 or newer.
+- [SDL2](https://www.libsdl.org), for the desktop window (TinyGPU links it when
+  it is installed).
+- The [Arduino Emulator](https://github.com/pschatzmann/arduino-emulator), which
+  CMake fetches from GitHub by itself.
+
+The CMake files fetch TinyMaterialDesign, TinyJPEG, TinyFonts and the emulator
+from GitHub. To use local checkouts, pass `-DFETCHCONTENT_SOURCE_DIR_<NAME>=<path>`
+for each of them.
 
 ## Fonts
 
