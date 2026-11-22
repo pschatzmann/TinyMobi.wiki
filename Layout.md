@@ -1,5 +1,3 @@
-# Layout
-
 [Back to the README](Home)
 
 - `src/TinyMobi.h` - the whole library

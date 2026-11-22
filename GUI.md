@@ -1,5 +1,3 @@
-# Reader GUI (MobiReaderApp)
-
 [Back to the README](Home)
 
 `src/TinyMobi/MobiReaderApp.h` is a page-by-page reader GUI built with

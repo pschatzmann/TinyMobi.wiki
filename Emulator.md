@@ -1,5 +1,3 @@
-# Running the example on the desktop
-
 [Back to the README](Home)
 
 `examples/serial-reader` also builds as a desktop program with the

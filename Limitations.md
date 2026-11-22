@@ -1,5 +1,3 @@
-# Limitations
-
 [Back to the README](Home)
 
 - DRM: reported as `Error::Encrypted`.
