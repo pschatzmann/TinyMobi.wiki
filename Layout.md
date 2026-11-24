@@ -1,9 +1,12 @@
-- `src/TinyMobi.h` - the whole library
+- `src/TinyMobi.h` - the whole library (header only)
 - `src/TinyMobi/MobiReaderApp.h` - optional reader GUI for TinyMaterialDesign
-- `examples/gui-reader/` - reader GUI as a desktop program
-- `tools/gui-screenshots/` - saves screenshots of the reader GUI as BMP images
+- `src/TinyMobi/MobiReaderCover.h` - the JPEG cover of the reader GUI
+- `src/TinyMobi/MobiReaderImage.h` - decoding of the images in the text (JPEG, PNG, GIF)
 - `tests/test_tinymobi.cpp` - desktop tests
-- `cmake/Emulator.cmake` - fetches the Arduino emulator for the examples
 - `examples/serial-reader/` - Arduino example (`.ino`, and the CMake file for the
   desktop build)
-- `docs/` - documentation
+- `examples/gui-reader/` - reader GUI as a desktop program
+- `tools/gui-screenshots/` - saves screenshots of the reader GUI as BMP images
+- `cmake/Emulator.cmake` - fetches the Arduino emulator for the examples
+- `docs/images/` - the screenshots used in this wiki
+- `LICENSE` - Apache License 2.0

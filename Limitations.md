@@ -11,5 +11,6 @@
   pages takes longer in long parts. MOBI6 books are not affected.
 - `TocEntry::start` (the NCX index) is only resolved for MOBI6 books; for KF8
   books its `section` is `kNoRecord`. Use the links in the text instead.
-- The library does not decode images: it gives the record and the position of each image. The reader GUI decodes JPEG, PNG and GIF.
+- The library does not decode images: it gives the record and the position of
+  each image. The reader GUI decodes JPEG, PNG and GIF (see [GUI](GUI#images)).
 - Hybrid books are read through their KF8 text, not their MOBI6 text.

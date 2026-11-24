@@ -24,10 +24,13 @@ automatically. No format-specific calls are needed.
 - `TextMode::Markup` (the default) returns the book's HTML-like markup.
 - `TextMode::Plain` removes the tags, turns block tags into newlines and
   decodes the entities. Use `setTextMode()` to change the mode.
-- `TextMode::PlainLinks` is `Plain` with markers: each link is wrapped in
-  `\x01target\x02text\x03` and each heading in `\x04...\x05`. Pass a target to
-  `resolveLink()` to get its position. Headings are wrapped in `\x04` and `\x05` on
-  their own lines.
+- `TextMode::PlainLinks` is `Plain` with markers:
+  - each link is wrapped in `\x01target\x02text\x03`; pass the target to
+    `resolveLink()` to get its position,
+  - each heading is wrapped in `\x04` and `\x05` on its own line, after an empty
+    line,
+  - each image is a paragraph of its own: `\x06record\x07`, where `record` is the
+    PalmDB record of the image (see `forEachImageRef()`).
 
 ## Bookmarks
 
@@ -64,7 +67,8 @@ entries are links, and `resolveLink()` gives the position of each link, MOBI6
 
 `forEachImageRef()` calls a function for every image tag of the book, in
 reading order. Each `ImageRef` gives the `Position` of the tag and the PalmDB
-record of the image. The reading position is kept.
+record of the image. The reading position is kept. The reader GUI shows the
+images (see [GUI](GUI)); the library itself does not decode them.
 
 ```cpp
 doc.forEachImageRef([&](const ImageRef& ref) -> bool {
