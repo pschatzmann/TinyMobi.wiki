@@ -57,6 +57,13 @@ in hardware when the display driver supports `setRotation()`. Otherwise it rotat
 the rows in software as they are written, without a frame buffer. The touch points
 are mapped to the rotated screen in both cases.
 
+## Images
+
+An image in the text is shown in its own block, scaled to the width of the text
+and kept in proportion. Tapping it shows the image full screen; a tap closes the
+full-screen view. JPEG, PNG and GIF images are decoded: JPEG with TinyJPEG, PNG and
+GIF with the TinyGPU parsers.
+
 ## Fonts
 
 The text is drawn with [TinyFonts](https://github.com/pschatzmann/TinyFonts)
@@ -207,7 +214,7 @@ pages are kept, which is enough for books of several hundred pages.
   the page number (or the menu icon).
 - Only JPEG covers are shown. The cover bytes are held in a `std::vector` and
   the sprite is allocated while the cover is decoded.
-- Images inside the text are not shown yet.
+- Images are decoded completely before they are scaled, so large pictures need a lot of RAM (PNG also needs memory for its decompression). Only JPEG, PNG and GIF are shown.
 - Going back is possible through the pages that were visited, and through the
   jumps that links made (up to 32). Bookmarks and "Go to start" do not add to it.
 - Turning pages in KF8 books is slow: each page is read from the start of its
