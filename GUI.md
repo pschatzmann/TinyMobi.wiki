@@ -42,6 +42,21 @@ The CMake files fetch TinyMaterialDesign, TinyJPEG, TinyFonts and the emulator
 from GitHub. To use local checkouts, pass `-DFETCHCONTENT_SOURCE_DIR_<NAME>=<path>`
 for each of them.
 
+## Rotation
+
+A landscape screen can show the UI rotated by 90 degrees, so the UI is portrait.
+Wrap the board in TinyGPU's `LCDBoardRotated` and pass the wrapper to the GUI:
+
+```cpp
+tinygpu::LCDBoardRotated rotated(DefaultBoard);
+MobiReaderApp<RGB565, FileMobi<File>> gui(rotated, doc);
+```
+
+A portrait board is not changed. For a landscape board the wrapper rotates the image
+in hardware when the display driver supports `setRotation()`. Otherwise it rotates
+the rows in software as they are written, without a frame buffer. The touch points
+are mapped to the rotated screen in both cases.
+
 ## Fonts
 
 The text is drawn with [TinyFonts](https://github.com/pschatzmann/TinyFonts)
